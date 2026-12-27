@@ -1,6 +1,6 @@
 # PROGRESS — ajax-recomp
 
-Static recompilation of `ajax.zip` (MAME set `ajax`, Konami GX770), structured after `C:\agent\toaplanrecomp`.
+Static recompilation of `ajax.zip` (MAME set `ajax`, Konami GX770).
 Last updated 2026-12-20 (ESC menu in the state browser's look).
 
 ## Current state
@@ -18,8 +18,7 @@ Last updated 2026-12-20 (ESC menu in the state browser's look).
 
 ## Display shader and its menu entries (23 Dec 2026, owner: "Ajax is missing the shader entries in the menus")
 
-pcenginerecomp's display shader, as nmk-recomp and twincobra-recomp have it: `rh_runner.c`, `rh_menu.*`, `rh_config.*`
-are now byte-identical to theirs (ajax's were identical to their pre-shader copies), with `rh_display_shader.h` (the
+pcenginerecomp's display shader, in `rh_runner.c`, `rh_menu.*` and `rh_config.*`, with `rh_display_shader.h` (the
 shader's SPIR-V + DXIL), `runtime/host/shaders/display.hlsl`, `tools/build_display_shader.py` and
 `licenses/pcenginerecomp-MIT.md`. Graphics > *Shader* (Off, Sharp, CRT, Smooth, LCD, Mono, CRT mask) and the *Shader
 settings* page (Scanlines, Mask, Grid, Vignette, Brightness, Saturation, Softness, Persistence), pcengine's keys and
@@ -29,10 +28,9 @@ data is a header). Checked on Linux (SDL 3.4.20, lavapipe Vulkan): the shader co
 keeps menu and game, the Shader settings page draws, scanlines at 100 % show on the game; the port cross-builds with
 MinGW. Owner playtested the port: "good" (26 Dec 2026; the shader itself was not mentioned).
 
-## The family's GPL runner replaces the PolyForm one (22 Dec 2026)
+## A new GPL runner replaces the PolyForm one (22 Dec 2026)
 
-`runtime/host/ajax_runner.c` on the recomp family's `rh_*` modules (copied from taitox2-recomp-fork, shared with the other
-C:\agent ports) replaces `ajax_main.c`, `pause_menu.*`, `app_config.*`, `cheats.*`, `input_map.*`, `overlay_draw.*`,
+`runtime/host/ajax_runner.c` on the `rh_*` modules replaces `ajax_main.c`, `pause_menu.*`, `app_config.*`, `cheats.*`, `input_map.*`, `overlay_draw.*`,
 `load_hold.*`, `local_states.*` and `browser_look.h`. The command line (with `--dump-ram`, `--wav`, `--wav-chip`) and the
 JSON report are unchanged: the refine route gives the older runner's report field for field. settings.ini, states and
 cheat files are read as they were. `UPDATE_RUNNERS.bat` (rewrites CMakeLists.txt and rebuilds), then
@@ -40,7 +38,7 @@ cheat files are read as they were. `UPDATE_RUNNERS.bat` (rewrites CMakeLists.txt
 
 ## Mouse in the save state browser and rewind (19 Dec 2026)
 
-The F7 save state browser and F8 rewind take the mouse, as stv-recomp's do (`local_states.c`/`.h`, the runner's state modal, `overlay_draw.c`):
+The F7 save state browser and F8 rewind take the mouse (`local_states.c`/`.h`, the runner's state modal, `overlay_draw.c`):
 - Browser: hovering a slot selects it (as rows in the ESC menu); each slot has LOAD (dim when empty) and SAVE buttons, a
   click on the picture loads too; the wheel steps through the slots; BACK (top right) or a right click closes.
 - Rewind: the wheel steps older (up) / newer (down); a click picks a picture, a click on the picked one restores it; a
@@ -61,15 +59,14 @@ filled 0x3E5A88 with a gold outline, outlines and dividers 0x556481, dim 0x6F7C9
 vendored `runtime/host/recomp-common` (see its README): `Menu::SetColors` / `MenuColors`, and the non-tabbed `Menu::Draw`
 honouring `SetFont`. Defaults are upstream's, so the change is inert without the two calls.
 
-Then carried to every sibling runner (CPS-1/2/3, Neo Geo, NES, SNES, ST-V, Twin Cobra the same way; PC Engine colours only,
-as its browser draws in the menu's dot font; Genesis's own C menu recoloured). Boot test passes; the port's last link
+Boot test passes; the port's last link
 waited for a running AjaxPort.exe. Checked as an offline render of the real menu code (a scratch harness with stubbed host
 settings, beside the browser's own panel), not yet in a window of the running game.
 
 ## New drag-and-drop front end, GPL (26 Dec 2026)
 
-`dragdrop/` was written new (GPL-3.0-or-later) in place of the older PolyForm one: `frontend.py`, the same file in every
-sibling project, a short `ajax_dragdrop.py` and `boot_test.py` on it, and the `.bat`. It is used as before. `RECOMP_NOPAUSE=1`
+`dragdrop/` was written new (GPL-3.0-or-later) in place of the older PolyForm one: `frontend.py`, a
+short `ajax_dragdrop.py` and `boot_test.py` on it, and the `.bat`. It is used as before. `RECOMP_NOPAUSE=1`
 skips the key press at the end. Checked with a real romset, bad files and a folder.
 The licence notes say so. No PolyForm code is left in the current files, so the project is GPL-3.0 as a whole.
 
@@ -82,5 +79,5 @@ The licence notes say so. No PolyForm code is left in the current files, so the 
 3. Compare gameplay and a 3D stage against MAME beyond the attract mode (needs the same inputs in both: a `--record`
    option in the port and a conversion to MAME's `.inp` playback).
 4. Flip-screen (DSW3) rendering is implemented from MAME's rules but untested.
-5. Optional: a host low-pass like toaplanrecomp's, fitted to MAME's output for this board.
-6. Optional: `tools/synthetic_build.py`, PortBox entry, like the sibling projects. (`rebuild.bat` is done.)
+5. Optional: a host low-pass, fitted to MAME's output for this board.
+6. Optional: `tools/synthetic_build.py`, PortBox entry. (`rebuild.bat` is done.)

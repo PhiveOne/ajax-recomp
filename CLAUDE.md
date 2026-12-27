@@ -19,7 +19,7 @@ Static recompiler for Konami's Ajax (MAME set `ajax`), structured after `C:\agen
   (settings.ini), `rh_states.c` (slots, F7 browser, F8 rewind), `rh_cheats.c`, `rh_input_sdl2.c`, `rh_ui.cpp`,
   `rh_headless.c`, plus `perf_overlay.cpp` and `audio_out.c`. The `rh_*` files are copies of taitox2-recomp-fork's
   `runtime/src/host/` (the master): change them there and copy them here. No PolyForm code in the runner (the owner's
-  rule, 2026-12-22): never copy from segagenesisrecomp-fork's or a sibling's old runner modules.
+  rule, 2026-12-22): never copy from segagenesisrecomp-fork's or another port's old runner modules.
 - `.local/` — ignored: `sdl3` (the SDL3 MinGW prefix) and `ports/Ajax/`. `external/` — pinned geolith-libretro and ymfm, never edited.
 
 ## Loop

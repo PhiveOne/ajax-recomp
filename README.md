@@ -1,9 +1,9 @@
 # ajax-recomp — Konami Ajax static recompiler
 
 Turns the MAME romset of **Ajax** (Konami GX770, 1987; set `ajax`) into a native Windows program: the game programs of
-its three CPUs are translated ahead of time into C, compiled with MinGW, and run on a C model of the board. The project
-is laid out like `toaplanrecomp` (its template): the same drag-and-drop flow, ESC menu, `settings.ini`, DIP switches,
-cheats, save states, rewind and toolchain (CMake + Ninja + MinGW-w64 GCC + SDL3).
+its three CPUs are translated ahead of time into C, compiled with MinGW, and run on a C model of the board. It has
+drag-and-drop recompiling, an Esc menu, `settings.ini`, DIP switches, cheats, save states and rewind, and builds with
+CMake, Ninja, MinGW-w64 GCC and SDL3.
 
 The board: a 3 MHz **Konami 052001** main CPU (6809 derivative), a 3 MHz **HD6309E** sub CPU (6809 mode), a 3.58 MHz
 **Z80** sound CPU with a **YM2151** and two **K007232** PCM chips; video from a **K052109** (three scrolling tilemaps), a
@@ -101,8 +101,7 @@ The shader is off by default (`[video] shader = 0`).
 
 ### Good to know
 
-- The hotkeys, the menu and the frame pacing are the recomp family's runner (`runtime/host/ajax_runner.c` on the shared `rh_*`
-  modules), the same in every sibling project.
+- The hotkeys, the menu and the frame pacing are in the runner: `runtime/host/ajax_runner.c` on the `rh_*` modules beside it.
 
 ### Files beside the game
 
@@ -118,7 +117,7 @@ recompiler/ajaxrecomp/   romset reader, 6809-family opcode tables + interpreter 
 runtime/                 the board model (ajax_machine.c), CPU run loops (kon_run.c, h63_run.c), 6809/Konami/6309
                          helpers, YM2151 bridge (ajax_ym.cpp)
 runtime/host/            SDL3 runner, ESC menu, settings.ini, cheats, input map, states and rewind
-dragdrop/                Recompile Ajax ROM.bat, ajax_dragdrop.py, frontend.py (shared by the sibling projects), boot_test.py
+dragdrop/                Recompile Ajax ROM.bat, ajax_dragdrop.py, frontend.py, boot_test.py
 tools/update_runners.py  UPDATE_RUNNERS.bat: the port built again on the current runner
 licenses/, THIRD-PARTY-LICENSES.md
 PROGRESS.md              current state and next steps
