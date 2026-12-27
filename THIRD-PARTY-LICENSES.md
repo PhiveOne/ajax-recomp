@@ -7,14 +7,14 @@ in `LICENSE`. A built port holds the player's own romset and is never handed on.
 
 | Component | Where | License | Notice |
 |---|---|---|---|
-| **RetroRecomp 1.12.1** converter structure, build flow, Z80 AOT and host glue | `recompiler/ajaxrecomp/` (`common.py`, `toolchain.py`, `z80_aot.py`, the build/pipeline flow), `runtime/host/ajax_host.c`, parts of `runtime/host/ajax_main.c` | MIT | `licenses/RetroRecomp-LICENSE.txt` |
+| **RetroRecomp 1.12.1** converter structure, build flow, Z80 AOT and host glue | `recompiler/ajaxrecomp/` (`common.py`, `toolchain.py`, `z80_aot.py`, the build/pipeline flow), `runtime/host/ajax_host.c` | MIT | `licenses/RetroRecomp-LICENSE.txt` |
 | **MAME Ajax driver**, Konami chip devices and 6809-family CPU cores (board logic, renderer rules and instruction semantics adapted; ROM/input/DIP tables) | `runtime/ajax_machine.*`, `runtime/m6x09_ops.h`, `runtime/konami_ops.h`, `runtime/hd6309_ops.h`, `recompiler/ajaxrecomp/m6x09.py`, `recompiler/ajaxrecomp/romset.py` | BSD-3-Clause | `licenses/mame-ajax.md` |
 | **The runner** (`rh_*`) and this port's program around it: the Esc menu's pages, settings.ini, input, the save state browser and rewind, cheats, the corner messages, the window, loop and pacing; the headless runs (whose command line and report keep the older runner's) | `runtime/host/ajax_runner.c`, `runtime/host/rh_*` | GPL-3.0-or-later | `runtime/host/rh_runner.h` |
 | **The drag-and-drop front end**, written new on 2026-12-26 | `dragdrop/` | GPL-3.0-or-later | the headers of its files |
 | **pcenginerecomp's display shader** (`display.hlsl`, its compiled SPIR-V/DXIL, the shader page's settings and the Softness/Persistence effects, written again in C) | `runtime/host/shaders/display.hlsl`, `runtime/host/rh_display_shader.h`, `tools/build_display_shader.py`, parts of `rh_runner.c` | MIT (Copyright (c) 2026 Carl Prewitt Jr. and PC Engine Recomp contributors) | `licenses/pcenginerecomp-MIT.md` |
 | **font8x8** (Daniel Hepper, after Marcel Sondaar's IBM-PC font): the runner's 8x8 capitals | `runtime/host/rh_font8.h` (generated from it) | public domain | <https://github.com/dhepper/font8x8> |
 | **recomp-common** in-game menu, with a local change (`MenuColors`, `barHeight`) (copied from cps2recomp 2.4.0, recomp-common commit 4c08ee3) and its arcade pages | `runtime/host/recomp-common/` | GPL-3.0-only (Tommy McLeroy) | `runtime/host/recomp-common/README.md` |
-| **Super3D 0.7.0** metrics panel (ported to a software-drawn overlay) | `runtime/host/perf_overlay.*` | MIT (Copyright (c) 2026 vfjoo888) | the notice in `runtime/host/perf_overlay.cpp` |
+| **Super3D 0.7.0** metrics panel (ported to a software-drawn overlay), itself modelled on Savage Wind Recomp's | `runtime/host/perf_overlay.*` | MIT (Copyright (c) 2026 vfjoo888; Copyright (c) 2026 Revivedx and the Savage Wind Recomp contributors, and Peiikai) | `licenses/perf-overlay-MIT.md` |
 | **MAME's hiscore plugin** (the method) | `runtime/host/ram_scores.h` | CC0 | in the file |
 | **Z80 core** (superzazu/z80), via geolith-libretro (pinned, fetched) | `external/geolith-libretro/src/z80` | MIT | `licenses/superzazu-z80.md` |
 | **miniz**, via geolith-libretro (pinned, fetched) | `external/geolith-libretro/deps/miniz` | MIT | in the fetched source |
