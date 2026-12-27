@@ -63,21 +63,50 @@ controller's save and load buttons (LB, hold RB) use. The state browser (F7, Bac
 cursor selects that slot. It is kept in `settings.ini` (`[controller.states] slot`). Shift+F1..F9 / hold F1..F9 still
 save and load their own numbered slot.
 
-Hotkeys, the Esc menu, frame pacing, rewind (F8), the state browser (F7), Shift+F1..F9 / hold F1..F9 states, F10
-overlay (Ctrl+arrows move it to another corner), F11 fullscreen and F12 title screens are the recomp family's runner (`runtime/host/ajax_runner.c` on the shared
-`rh_*` modules, 2026-12-22), the same in every C:\agent port: its menu has Display (with *Rotate*, which turns the
-picture, the menus and the messages together for a monitor on its side), Graphics, Audio, States, Cheats, Controls and
-DIP switches. Graphics has *Shader* (Off, Sharp, CRT, Smooth, LCD, Mono, CRT mask: pcenginerecomp's display shader,
-`runtime/host/shaders/display.hlsl`) and under it *Shader settings* (scanlines, mask, grid, vignette, brightness,
-saturation, softness, persistence). The picture goes through SDL3's renderer, Vulkan first, Direct3D 12 next, SDL's own
-pick last; with a shader on, through SDL's GPU renderer on a Vulkan or else Direct3D 12 device (plain, with a notice,
-without either). The performance overlay's GPU row shows which. The shader is off by default (`[video] shader = 0`).
-The DIP
-switches (three banks: coinage, lives, cabinet, bonus life, difficulty, demo sounds, flip screen, upright controls,
-service mode, 3D-stage controls) are in the menu with MAME's names; most are read at power-on, so use *Reset game*
-after changing them.
+### Hotkeys
 
-Files beside the game (`.local/ports/Ajax/b/Release/`): `AjaxPort.exe`, `board.pack` (your romset's regions),
+| Key | What it does |
+|---|---|
+| Esc | Opens the menu |
+| Shift+F1..F9 | Saves a state to that slot |
+| Hold F1..F9 | Loads the state from that slot (slots 7 and 8: hold Ctrl+F7 / Ctrl+F8) |
+| F7 | Save state browser |
+| F8 | Rewind (off until it is switched on in the States page) |
+| F10 | Performance overlay; Ctrl+arrows move it to another corner |
+| F11 | Fullscreen |
+| F12 | Saves the picture as the port's title screen |
+
+### The Esc menu
+
+- **Display:** includes *Rotate*, which turns the picture, the menus and the messages together for a monitor on its side.
+- **Graphics:** the shader and its settings (see below).
+- **Audio**, **States**, **Cheats** and **Controls**.
+- **DIP switches:** three banks: coinage, lives, cabinet, bonus life, difficulty, demo sounds, flip screen, upright controls, service mode
+  and 3D-stage controls, with MAME's names. Most are read at power-on, so use *Reset game* after changing them.
+
+### Shaders
+
+The shader is off by default (`[video] shader = 0`).
+
+- **Shader:** Off, Sharp, CRT, Smooth, LCD, Mono, CRT mask.
+- **Shader settings:** scanlines, mask, grid, vignette, brightness, saturation, softness, persistence.
+- It is pcenginerecomp's display shader, `runtime/host/shaders/display.hlsl`.
+
+### Graphics driver
+
+- **Shader off:** the picture goes through SDL3's renderer: Vulkan first, Direct3D 12 next, SDL's own pick last.
+- **Shader on:** it goes through SDL's GPU renderer, on a Vulkan or else a Direct3D 12 device. Without either, the picture
+  is plain and a notice says so.
+- The performance overlay's GPU row shows which one is in use.
+
+### Good to know
+
+- The hotkeys, the menu and the frame pacing are the recomp family's runner (`runtime/host/ajax_runner.c` on the shared `rh_*`
+  modules), the same in every sibling project.
+
+### Files beside the game
+
+In `.local/ports/Ajax/b/Release/`: `AjaxPort.exe`, `board.pack` (your romset's regions),
 `SDL3.dll`; once played, `settings.ini` (`[dips]` holds DSW1-DSW3), `cheats/ajax.cht` and `ajax.custom.cht` (RAM codes on
 the main CPU's bus, `AAAA:VV` for $2000-$5FFF; ROM patches are refused because the ROM runs as native code), `states/`.
 
