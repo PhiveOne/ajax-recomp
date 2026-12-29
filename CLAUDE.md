@@ -27,7 +27,7 @@ Static recompiler for Konami's Ajax (MAME set `ajax`), structured after `C:\agen
 ```sh
 cd recompiler && python -m ajaxrecomp recompile ../ajax.zip     # build + refine + verify
 python dragdrop/boot_test.py .local/ports/Ajax                   # headless boot check
-rebuild.bat                                                      # incremental rebuild of every port after a runtime/ edit
+UPDATE_RUNNERS.bat                                               # incremental rebuild of every port after a runtime/ edit
 ```
 
 Reference pictures/sound come from MAME: `C:\agent\mame\mame.exe ajax -rompath C:\agent\ajax-recomp -video none

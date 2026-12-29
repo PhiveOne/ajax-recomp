@@ -41,9 +41,9 @@ python -m ajaxrecomp identify ..\ajax.zip
 python ..\dragdrop\boot_test.py ..\.local\ports\Ajax
 ```
 
-**After editing `runtime\`** (board model, CPU run loops or the host), `rebuild.bat` recompiles every built port in
+**After editing `runtime\`** (board model, CPU run loops or the host), `UPDATE_RUNNERS.bat` recompiles every built port in
 `.local\ports` incrementally, without regenerating its code (close the game first: a running port cannot be replaced;
-`rebuild.bat nopause` for scripts). A change to `recompiler\` needs a recompile instead.
+`UPDATE_RUNNERS.bat nopause` for scripts). A change to `recompiler\` needs a recompile instead.
 
 Options: `--title`, `--out`, `--passes N` (refine passes, default 3), `--frames N` (frames per refine run, default
 7200), `--no-verify`, `--state FILE` (a save state such as `states/ajax_1.state` to refine and verify from as well, e.g.

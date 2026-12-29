@@ -80,4 +80,4 @@ The licence notes say so. No PolyForm code is left in the current files, so the 
    option in the port and a conversion to MAME's `.inp` playback).
 4. Flip-screen (DSW3) rendering is implemented from MAME's rules but untested.
 5. Optional: a host low-pass, fitted to MAME's output for this board.
-6. Optional: `tools/synthetic_build.py`, PortBox entry. (`rebuild.bat` is done.)
+6. Optional: `tools/synthetic_build.py`, PortBox entry. (`UPDATE_RUNNERS.bat` is done.)
