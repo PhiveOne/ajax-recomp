@@ -4,7 +4,7 @@
  *
  * License: GPL-3.0-or-later. Written for ajax-recomp in place of the older runner (ajax_main.c and its PolyForm modules),
  * whose command line and JSON report it keeps (recompiler/ajaxrecomp reads them). The board's own parts here: the
- * cabinet's controls, the DIP switches (the menu's DIP switches page, settings.ini [dips]), the high scores it keeps in
+ * cabinet's controls, the DIP switches (the menu's Game page, settings.ini [dips]), the high scores it keeps in
  * RAM (ram_scores.h), cheats on the main CPU's RAM ($2000-$5FFF; its ROM runs as unguarded native code, so ROM codes are
  * refused). Nothing is written beside the game unless the player changes settings, saves a state, takes a title screen
  * (F12), or the game's high-score table changes (saves/<set>.hi). */
@@ -182,7 +182,7 @@ static void dip_rows(void) {
     s_dip_nrows = 0;
     for (int i = 0; i < ajax_host_dip_count() && s_dip_nrows < MAX_DIPS; i++) {
         const AjaxDip *d = ajax_host_dip(i);
-        s_dip_rows[s_dip_nrows++] = (RhMenuExtra){"DIP switches", d->name, "One of the board's DIP switches, as MAME names it.",
+        s_dip_rows[s_dip_nrows++] = (RhMenuExtra){"Game", d->name, "One of the board's DIP switches, as MAME names it.",
                                                   d->labels, d->count, dip_get, dip_set, i};
     }
 }
@@ -196,7 +196,7 @@ static void extra_read(const char *section, const char *key, const char *value) 
 static void extra_write(FILE *f) {
     uint16_t v[3];
     ajax_host_dip_values(v);
-    fprintf(f, "[dips]\n; the board's DIP switches (menu: DIP switches), raw port values\nDSWA = %04x\nDSWB = %04x\nDSWC = %04x\n\n",
+    fprintf(f, "[dips]\n; the board's DIP switches (menu: Game), raw port values\nDSWA = %04x\nDSWB = %04x\nDSWC = %04x\n\n",
             v[0], v[1], v[2]);
 }
 
