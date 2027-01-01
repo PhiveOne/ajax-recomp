@@ -5,6 +5,26 @@ its three CPUs are translated ahead of time into C, compiled with MinGW, and run
 drag-and-drop recompiling, an Esc menu, `settings.ini`, DIP switches, cheats, save states and rewind, and builds with
 CMake, Ninja, MinGW-w64 GCC and SDL3.
 
+## Screenshots
+
+The title screen, as the port shows it.
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/Game-Ajax.md"><img src="docs/images/ajax.jpg" width="224" alt="Ajax"></a><br><sub>Ajax</sub></td>
+  </tr>
+</table>
+
+## Games
+
+| Game | Windows | |
+|---|---|---|
+| Ajax | ✅ | [page](docs/Game-Ajax.md) |
+
+✅ played on Windows.
+
+## The board
+
 The board: a 3 MHz **Konami 052001** main CPU (6809 derivative), a 3 MHz **HD6309E** sub CPU (6809 mode), a 3.58 MHz
 **Z80** sound CPU with a **YM2151** and two **K007232** PCM chips; video from a **K052109** (three scrolling tilemaps), a
 **K051960/K051937** sprite pair (zoom, shadows) and a **K051316** rotate/zoom layer; 312x224, ROT90, 59.19 Hz. The model
@@ -81,7 +101,7 @@ save and load their own numbered slot.
 - **Display:** includes *Rotate*, which turns the picture, the menus and the messages together for a monitor on its side.
 - **Graphics:** the shader and its settings (see below).
 - **Audio**, **States**, **Cheats** and **Controls**.
-- **Game:** the DIP switches: three banks: coinage, lives, cabinet, bonus life, difficulty, demo sounds, flip screen, upright controls, service mode
+- **Game options:** the DIP switches: three banks: coinage, lives, cabinet, bonus life, difficulty, demo sounds, flip screen, upright controls, service mode
   and 3D-stage controls, with MAME's names. Most are read at power-on, so use *Reset game* after changing them.
 
 ### Shaders
@@ -122,7 +142,7 @@ runtime/                 the board model (ajax_machine.c), CPU run loops (kon_ru
 runtime/host/            SDL3 runner, ESC menu, settings.ini, cheats, input map, states and rewind
 dragdrop/                Recompile Ajax ROM.bat, ajax_dragdrop.py, frontend.py, boot_test.py
 tools/update_runners.py  UPDATE_RUNNERS.bat: the port built again on the current runner
-docs/                    OVERLAY.md (the performance overlay)
+docs/                    a page for each game, OVERLAY.md (the performance overlay)
 licenses/, THIRD-PARTY-LICENSES.md
 PROGRESS.md              current state and next steps
 FINDINGS.md              lessons learned
